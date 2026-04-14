@@ -1,23 +1,25 @@
 (function() {
     'use strict';
 
-    var manifest = {
-        name: 'Fix Navigation',
-        version: '1.0.0',
-        description: 'Fix remote control navigation'
-    };
+    function init() {
+        document.addEventListener('keydown', function(e) {
+            var arrows = [37, 38, 39, 40];
+            if (arrows.indexOf(e.keyCode) !== -1) {
+                document.body.style.pointerEvents = 'none';
+            }
+        });
 
-    // Вимикаємо курсор при натисканні стрілок
-    document.addEventListener('keydown', function(e) {
-        var arrows = [37, 38, 39, 40];
-        if (arrows.indexOf(e.keyCode) !== -1) {
-            document.body.style.pointerEvents = 'none';
-        }
-    });
+        document.addEventListener('pointermove', function() {
+            document.body.style.pointerEvents = '';
+        });
+    }
 
-    document.addEventListener('pointermove', function() {
-        document.body.style.pointerEvents = '';
-    });
+    if (window.appready) {
+        init();
+    } else {
+        Lampa.Listener.follow('app', function(e) {
+            if (e.type == 'ready') init();
+        });
+    }
 
-    window.plugin_manifest = manifest;
 })();
